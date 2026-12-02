@@ -41,7 +41,7 @@ Capped at 5 rounds. If consensus isn't reached, Claude surfaces the sticking poi
 
 The skill works from either side. Run from Claude Code, the second opinion is Codex; run from Codex CLI, the second opinion is Fable (`claude -p --model fable`). From Claude Code, `--fable` swaps Codex for Fable. The second agent runs read-only and its final answer is saved as the round file, so it can never modify your project. Codex also runs with `approval_policy="never"`: without it, Codex can ask to leave its read-only sandbox, and an automatic approvals reviewer may grant the request.
 
-With Codex as the second opinion, the default model is `gpt-6-astra` with `model_reasoning_effort="xhigh"`. If that model is refused, it falls back to `gpt-6.1-sol`, then `gpt-6.1-terra` — never to a more expensive model on its own. An outdated Codex CLI refuses recent models, sometimes with a misleading message (0.148.0 said `gpt-6-sol` was "not supported when using Codex with a ChatGPT account"; 0.156.1 accepts it on the same account). The skill checks `codex --version` before falling back.
+With Codex as the second opinion, the default model is `gpt-6.2-astra` with `model_reasoning_effort="high"` (OpenAI's reasoning guide puts deep planning at `high` and keeps `xhigh` for cases where a measured gain justifies the extra time and cost). If that model is refused, it falls back to `gpt-6.2-sol`, then `gpt-6.1-terra` — never to a more expensive model on its own. An outdated Codex CLI refuses recent models, sometimes with a misleading message (0.148.0 said `gpt-6-sol` was "not supported when using Codex with a ChatGPT account"; 0.156.1 accepts it on the same account). The skill checks `codex --version` before falling back.
 
 With Claude as the second opinion, the default is Fable via `claude -p --model fable` (the alias always points to the latest Fable), read-only as well. Pass `--model opus`, `sonnet` or `haiku` to use the latest model of another line instead. From Claude Code, add `--fable` (or say "avec Fable") to get Fable instead of Codex.
 
@@ -138,8 +138,8 @@ Pass `--model`, or name the model in your trigger. Approximate spellings are fin
 | `/confront-codex --model 5.6terra` | uses `gpt-5.6-terra` |
 | "confront-codex en 5.6 sol" | uses `gpt-5.6-sol` |
 | "confront-codex with luna" | asks: `gpt-6-luna` or `gpt-5.6-luna`? |
-| "without xhigh" | drops `model_reasoning_effort=xhigh` |
-| "with reasoning high" | uses `model_reasoning_effort=high` (faster) |
+| "with reasoning xhigh" | uses `model_reasoning_effort=xhigh` (slower, costlier) |
+| "with reasoning medium" | uses `model_reasoning_effort=medium` (faster) |
 
 ## Contributing
 

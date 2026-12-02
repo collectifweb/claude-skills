@@ -163,7 +163,7 @@ deux sens). Un seul appel par projet, plusieurs projets en parallèle (4 au plus
 
 ```bash
 timeout 30m codex exec \
-  --model gpt-6-astra \
+  --model gpt-6.2-astra \
   -c model_reasoning_effort="high" \
   -c approval_policy="never" \
   --sandbox read-only \

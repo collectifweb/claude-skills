@@ -29,8 +29,8 @@ Au démarrage, vérifie que la commande de l'autre existe (`codex --version` ou 
 
 ## Choix du modèle (second avis = Codex)
 
-- **Défaut** : `gpt-6-astra` avec `model_reasoning_effort="xhigh"`.
-- **Secours**, seulement si le modèle est refusé : `gpt-6.1-sol`, puis `gpt-6.1-terra`. Ne jamais basculer tout seul vers un modèle plus cher : ça reste le choix explicite de l'utilisateur. Signale chaque bascule.
+- **Défaut** : `gpt-6.2-astra` avec `model_reasoning_effort="high"`. Le guide d'OpenAI range la planification poussée sous `high` et réserve `xhigh` aux cas où un gain mesuré justifie la durée et le coût (lu le 2 déc. 2026).
+- **Secours**, seulement si le modèle est refusé : `gpt-6.2-sol`, puis `gpt-6.1-terra`. Ne jamais basculer tout seul vers un modèle plus cher : ça reste le choix explicite de l'utilisateur. Signale chaque bascule.
 - **Modèle refusé** : une CLI Codex trop ancienne refuse les modèles récents, parfois avec un message trompeur. Constaté le 23 sept. 2026 : la 0.148.0 répondait « not supported when using Codex with a ChatGPT account » pour `gpt-6-sol`, que la 0.156.1 accepte sur le même compte. Avant de basculer sur un secours, vérifie `codex --version` et signale une éventuelle mise à jour ; cite toujours le message d'erreur tel quel.
 - **Choix de l'utilisateur** : `/confront-codex --model <nom>`, ou le modèle cité en langage naturel (« avec astra », « en 5.6 sol »). L'utilisateur écrit souvent le nom approximativement (`gpt6astra`, `6 astra`, `5,6-sol`). Retrouve le vrai identifiant dans la liste des modèles de Codex :
 
@@ -38,8 +38,8 @@ Au démarrage, vérifie que la commande de l'autre existe (`codex --version` ou 
   python3 -c 'import json,os;[print(m["slug"],"-",m["description"]) for m in json.load(open(os.path.expanduser("~/.codex/models_cache.json")))["models"] if m.get("visibility")=="list"]'
   ```
 
-  Compare sans tenir compte des tirets, points, espaces et majuscules. Une seule correspondance : annonce-la en une ligne (« Modèle retenu : gpt-6.1-terra ») et lance. Plusieurs (« sol » vise `gpt-6.1-sol`, `gpt-6-sol` et `gpt-5.6-sol`) : demande laquelle. Aucune, ou fichier absent : dis-le et propose la liste.
-- **Raisonnement** : « sans xhigh » ou « reasoning normal » retire `-c model_reasoning_effort="xhigh"`. « reasoning high » le remplace par `high`.
+  Compare sans tenir compte des tirets, points, espaces et majuscules. Une seule correspondance : annonce-la en une ligne (« Modèle retenu : gpt-6.1-terra ») et lance. Plusieurs (« sol » vise `gpt-6.2-sol`, `gpt-6.1-sol`, `gpt-6-sol` et `gpt-5.6-sol`) : demande laquelle. Aucune, ou fichier absent : dis-le et propose la liste.
+- **Raisonnement** : « reasoning xhigh » (ou « en xhigh ») remplace `high` par `xhigh`, plus lent et plus cher. « reasoning medium » le remplace par `medium`, plus rapide.
 
 Quand l'autre est Claude, c'est Fable par défaut : `--model fable`, un alias qui vise toujours le Fable le plus récent. L'utilisateur peut en demander un autre avec `--model <nom>` : `opus`, `sonnet` ou `haiku` (alias du modèle le plus récent de chaque gamme), ou un identifiant complet.
 
@@ -51,8 +51,8 @@ L'autre met typiquement 3 à 15 minutes à répondre. Sa **réponse finale** est
 
 ```bash
 timeout 45m codex exec \
-  --model gpt-6-astra \
-  -c model_reasoning_effort="xhigh" \
+  --model gpt-6.2-astra \
+  -c model_reasoning_effort="high" \
   -c approval_policy="never" \
   --sandbox read-only \
   --skip-git-repo-check \
