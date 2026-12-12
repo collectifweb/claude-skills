@@ -73,16 +73,15 @@ Clean text goes to stdout (the source file is never modified). A report on stder
 
 | What | Target |
 |---|---|
-| Logical connectors (car, donc, or, pourtant, en revanche…) | ≥ 1 per 4 sentences |
-| Sentence length variation | 60 % long (15+ words) / 40 % short (< 10 words) |
-| Register breaks | ≥ 1 per 400 words |
-| Concrete anchors (date, name, sourced number, situated anecdote) | ≥ 1 per 300-word section |
+| Logical connectors (car, donc, or, pourtant, en revanche…) | make the logical links explicit |
+| Sentence length variation | mix long and short sentences |
+| Register breaks | now and then |
+| Concrete anchors (date, name, sourced number, situated anecdote) | flag when missing, never invent |
 
 ## Output format
 
 ```
-**Score slop** : XX/100
-(90-100 = écriture humaine propre · 70-89 = quelques tics mineurs · 50-69 = patterns IA visibles · 0-49 = output IA brut)
+**Niveau du texte d'origine** : propre, quelques tics, tics visibles, ou texte IA brut
 
 **Ce qui a été corrigé** :
 - Tiret cadratin × 2 → virgule / point

@@ -17,11 +17,9 @@ When asked to "update the docs", models tend to:
 
 This skill exists to make that impossible by enforcing a strict, auditable workflow with a written checklist that must be completed before the task is considered done.
 
-**Read this entire SKILL.md before starting. Do not skim.**
-
 ## Required workflow
 
-You MUST execute these phases in order. Do not collapse, skip, or reorder them. Output the phase headers as you go so the user can see your progress.
+Work through the phases in order: the Phase 1 inventory is the checklist the later phases close. Output the phase headers as you go so the user can see your progress.
 
 ### Phase 1 — Inventory
 
@@ -86,13 +84,13 @@ Output a final report with:
 - An honest **"not updated and why"** section for anything you deliberately left alone (e.g. "CHANGELOG.md — out of scope, user maintains manually")
 - A **self-audit question**: "Is there any change from Phase 2 that I cannot point to a doc update for?" Answer it. If yes, go back and fix it before declaring done.
 
-## Anti-laziness rules
+## Rules
 
-These exist because the default failure mode of this task is shortcut-taking. Follow them strictly.
+These rules target the shortcuts this task invites: partial reads, silent skips, files lumped together.
 
 1. **Never claim to have updated a file you didn't actually edit or explicitly mark `no changes needed` after reading.** No silent skips.
 2. **Never batch-summarize doc files as "looked fine".** Each file gets its own explicit checklist line.
-3. **If you find yourself wanting to stop early because "the important stuff is done"**, that's the exact moment to keep going. The remaining files are where staleness hides.
+3. **Every file on the Phase 1 checklist gets processed**, including the ones that look untouched: that is where staleness hides.
 4. **Read full files, not snippets.** A grep-and-patch approach misses context-dependent claims (e.g. a paragraph that's now contradicted by a later section).
 5. **Don't trust your memory of doc contents from earlier in the session.** Re-read.
 6. **CLAUDE.md and AGENTS.md get the same scrutiny as everything else.** It's often the most outdated file because it's written for future sessions and easy to forget.
@@ -107,4 +105,4 @@ Sometimes the user will say "just update the API docs" or similar. In that case:
 
 ## Output style during the run
 
-Keep narration tight. Use the phase headers as section markers. Show the checklist as it progresses. Don't editorialize about how thorough you're being — just be thorough.
+Keep narration tight. Use the phase headers as section markers. Show the checklist as it progresses. Don't comment on how thorough you're being.

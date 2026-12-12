@@ -107,7 +107,6 @@ Les logs partent dans Toggl et **sont lus par le client final**, qui n'est pas d
 - **Regrouper thématiquement** plutôt que tout énumérer. Trois sous-actions sur le même sujet → une seule mention synthétique.
 - **Ne pas répéter le contexte** entre tâches d'un même bloc : si on dit "préparation des tests Stripe CA→US", ce qui suit est compris comme rattaché à ce contexte.
 - **En cas de doute, plus court vaut mieux que plus long.** Le client préfère lire 2 lignes claires que 6 lignes denses.
-- **Plafond mental** : si un bloc dépasse ~50 mots, c'est probablement à resserrer. Sauf bloc vraiment massif (plusieurs heures avec sujets variés).
 
 #### Format
 

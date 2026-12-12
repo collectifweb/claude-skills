@@ -104,7 +104,7 @@ vrai : ce travail-là n'a pas été bouclé.
 Ne jamais identifier la session courante en prenant le `.jsonl` le plus récemment modifié :
 plusieurs sessions tournent souvent en parallèle. L'identifiant de la session courante est
 dans la variable d'environnement `$CLAUDE_CODE_SESSION_ID` (le dossier parent du scratchpad
-n'est plus cet identifiant : c'est un numéro, constaté le 12 décembre 2026).
+n'est pas cet identifiant : c'est un numéro, constaté le 12 décembre 2026).
 
 ## À rapporter
 

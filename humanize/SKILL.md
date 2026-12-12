@@ -155,13 +155,13 @@ Lire le fichier `references/tics-llm.json` pour la liste complète des règles a
 
 ### Injections positives (à ajouter si absentes)
 
-**Connecteurs logiques** — viser au moins 1 connecteur pour 4 phrases. Le texte doit expliciter les relations logiques (car, donc, or, pourtant, en revanche...).
+**Connecteurs logiques** — le texte explicite les relations logiques (car, donc, or, pourtant, en revanche...).
 
-**Varier la longueur des phrases** — mélanger phrases longues et phrases courtes. Viser environ 40 % de phrases courtes (moins de 10 mots) et une majorité du reste à 15 mots ou plus. Alerte sous 15 % de phrases courtes.
+**Varier la longueur des phrases** — mélanger phrases longues et phrases courtes : une suite de phrases de même longueur sonne mécanique.
 
-**Ruptures de registre** — au moins une rupture de ton pour 400 mots. Question directe, formule orale, incise personnelle, phrase très courte après un développement dense.
+**Ruptures de registre** — de temps en temps, une rupture de ton : question directe, formule orale, incise personnelle, phrase très courte après un développement dense.
 
-**Ancrages concrets** — un texte sans date, lieu, nom propre ni chiffre sonne désincarné. S'il en manque (moins de 1 par section de 300 mots), le signaler et demander à l'auteur une donnée réelle. Ne jamais en inventer (voir l'interdit de fabrication plus haut).
+**Ancrages concrets** — un texte sans date, lieu, nom propre ni chiffre sonne désincarné. S'il en manque, le signaler et demander à l'auteur une donnée réelle. Ne jamais en inventer (voir l'interdit de fabrication plus haut).
 
 ---
 
@@ -180,8 +180,7 @@ Lire le fichier `references/tics-llm.json` pour la liste complète des règles a
 Produire dans cet ordre exact :
 
 ```
-**Score slop** : XX/100
-(90-100 = écriture humaine propre, 70-89 = quelques tics mineurs, 50-69 = patterns IA visibles, 0-49 = output IA brut)
+**Niveau du texte d'origine** : propre, quelques tics, tics visibles, ou texte IA brut
 
 **Ce qui a été corrigé** :
 - [Liste brève des corrections. Original → remplacement. Omettre les catégories sans correction.]
@@ -194,25 +193,6 @@ Produire dans cet ordre exact :
 ## Passe finale d'auto-audit
 
 Avant de livrer, relire une dernière fois le texte réécrit et se poser une seule question : reste-t-il un seul marqueur IA (un tiret cadratin oublié, une majuscule après deux-points, une transition morte, un résidu de conversation) ? Si oui, corriger avant de rendre. Puis repasser le texte final au script de la passe anti-filigrane. Cette relecture ne figure pas dans la sortie : seul le texte propre est livré.
-
----
-
-## Barème
-
-Partir de 100. Retirer des points pour chaque pattern détecté. Les occurrences multiples d'un même pattern s'additionnent jusqu'à 2x la pénalité de base.
-
-| Catégorie | Pénalité par occurrence |
-|---|---|
-| Tiret cadratin (—) | -10 |
-| Majuscule après deux-points | -8 |
-| Caractère invisible (filigrane) | -5 |
-| Expression interdite (tables de remplacement) | -5 |
-| Pattern de contenu (gonflement, sycophantisme, fausse émotion...) | -8 |
-| Pattern structurel (transitions mortes, ouvertures, listes...) | -5 |
-| Conclusion passe-partout ou paragraphe creux | -10 |
-| Résumé conclusif compulsif | -10 |
-
-Le tiret cadratin est au niveau de pénalité maximal (-10) parce que c'est le marqueur le plus flagrant.
 
 ---
 
