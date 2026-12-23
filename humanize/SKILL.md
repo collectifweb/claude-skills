@@ -116,6 +116,8 @@ Lire le fichier `references/tics-llm.json` pour la liste complète des règles a
 
 **Résumé conclusif compulsif** — « En résumé », « En conclusion », « Pour conclure »... Si le paragraphe final ne fait que reformuler ce qui précède, le supprimer ou le remplacer par une ouverture concrète.
 
+**Phrases qui se commentent elles-mêmes** — « Et ça compte. », « Soyons clairs. », « Voici l'essentiel. », « Ce qui compte ici, c'est… », « Le vrai travail est là. »... Elles applaudissent ou annoncent le texte sans rien dire. Test : si on retire la phrase, le texte perd-il une information ? Si non, la retirer, sans la remplacer par une autre formule d'effet.
+
 **Résidus de conversation IA** — « Bien sûr ! Voici… », « J'espère que cela vous aidera », « N'hésitez pas à me dire… », « En tant qu'IA… », « à la date de ma dernière mise à jour », « Souhaitez-vous que je… »... Les politesses et offres d'aide d'un assistant qui fuient au copier-coller. Supprimer entièrement : ne garder que le texte lui-même.
 
 **Périphrases de remplissage** — afin de → pour, en raison du fait que → parce que, au niveau de → pour/dans, de manière à ce que → pour que, dans le cadre de (souvent supprimable), procéder à la publication → publier, effectuer une analyse → analyser, en matière de → en/de/sur, à titre de → comme. Lourdeurs administratives qui ont toutes une forme courte.
@@ -201,7 +203,7 @@ Avant de livrer, relire une dernière fois le texte réécrit et se poser une se
 
 ## Pour aller plus loin
 
-Le fichier `references/tics-llm.json` contient les 44 règles complètes avec :
+Le fichier `references/tics-llm.json` contient les 45 règles complètes avec :
 - Les listes exhaustives de mots et expressions à détecter
 - Les exemples avant/après pour chaque règle
 - Les seuils et paramètres (nombre max d'occurrences, scope...)

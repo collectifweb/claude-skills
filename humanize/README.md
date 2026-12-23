@@ -47,6 +47,7 @@ Clean text goes to stdout (the source file is never modified). A report on stder
 | Dramatic fragment opener | « La raison ? », « Bonne nouvelle : », « Résultat final : », « Petite confession : » → absorbed into a real sentence |
 | Title case | « Les Avantages Du Télétravail » → « Les avantages du télétravail » |
 | Oxford comma | « les pommes, les poires, et les bananes » → no comma before *et* |
+| Self-commenting sentences | « Et ça compte. », « Soyons clairs. », « Le vrai travail est là. » → removed, not replaced by another punchline |
 | AI chat residue | « Bien sûr ! Voici… », « J'espère que cela vous aidera », « En tant qu'IA… », « à la date de ma dernière mise à jour » → removed entirely |
 | Filler periphrases | « afin de » → « pour », « en raison du fait que » → « parce que », « au niveau de » → « pour / dans », « procéder à la publication » → « publier », « en matière de » → « en / de / sur » |
 | Ordinary words used figuratively | « trancher » → « décider », « brancher » (a form, a service) → « relier », « rien n'a bougé » → « rien n'a changé », « le site tourne » → « le site fonctionne », piège, garde-fou, verdict. Literal use stays: you still *brancher* a phone |
@@ -138,7 +139,7 @@ Also triggers on: "humaniser ce texte", "virer le slop", "nettoyer le style IA",
 
 ## Reference
 
-`references/tics-llm.json` — 44 rules with exhaustive word lists, before/after examples, thresholds, and exceptions. Claude reads it for nuanced judgment calls on longer texts.
+`references/tics-llm.json` — 45 rules with exhaustive word lists, before/after examples, thresholds, and exceptions. Claude reads it for nuanced judgment calls on longer texts.
 
 ## License
 

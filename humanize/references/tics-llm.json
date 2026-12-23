@@ -12,6 +12,7 @@
       "Labbé, Labbé et Savoy, « ChatGPT as speechwriter for the French presidents » (arXiv 2411.18382)",
       "OQLF, Banque de dépannage linguistique, « Principes de rédaction pour le Web » (2023)",
       "Gouvernement du Canada, lignes directrices du Règlement canadien sur l'accessibilité, « Rédaction » (2022)",
+      "Pasquale Pillitteri, « Le nouveau em-dash : 9 signes de l'écriture IA » (14 août 2026)",
       "Comptage dans environ 3 600 fichiers de session Claude Code de l'auteur, octobre à décembre 2026"
     ],
     "types_disponibles": [
@@ -765,6 +766,33 @@
         ]
       },
       "severite": "avertissement",
+      "actif": true
+    },
+    {
+      "id": "PAT-009",
+      "categorie": "rhetorique",
+      "type": "pattern",
+      "label": "Phrases qui se commentent elles-mêmes",
+      "description": "Phrases qui commentent le texte au lieu de dire quelque chose : elles s'applaudissent (« Et ça compte. »), se mettent en train (« Soyons clairs. ») ou soulignent ce qui vient d'être dit (« Le vrai travail est là. »). Les retirer ne fait rien perdre. Voisines du fragment-amorce (SYN-005) et de la fausse subjectivité (BIA-004), qui visent d'autres formes.",
+      "regle": "Pour chaque phrase, tester sa suppression. Si le texte ne perd aucune information, la retirer. Ne pas la remplacer par une autre formule d'effet.",
+      "exemples": {
+        "avant": "Le site charge maintenant en deux secondes. Et ça compte. Soyons clairs : c'était la partie que tout le monde ratait.",
+        "apres": "Le site charge maintenant en deux secondes."
+      },
+      "parametres": {
+        "marqueurs": [
+          "Et ça compte.",
+          "C'est la partie que tout le monde rate.",
+          "Et c'est exactement là le point.",
+          "Soyons clairs.",
+          "Voici l'essentiel.",
+          "La vérité, c'est que",
+          "Ce qui compte ici, c'est",
+          "Le vrai travail est là.",
+          "C'est du sérieux."
+        ]
+      },
+      "severite": "erreur",
       "actif": true
     },
     {
