@@ -1,14 +1,18 @@
 {
   "meta": {
     "titre": "Détecteur de scories IA",
-    "version": "1.4 du 27 septembre 2026",
+    "version": "1.5 du 23 décembre 2026",
     "langue": "fr",
     "description": "JSON de référence pour détecter et corriger les marqueurs d'écriture IA dans les textes en français. (Modifié localement)",
     "sources": [
       "Wikipedia:Signs of AI writing",
       "blader/humanizer (github.com/blader/humanizer)",
       "Recherche Gemini Deep Research du 11 mars 2026",
-      "Notes personnelles de l'auteur"
+      "Notes personnelles de l'auteur",
+      "Labbé, Labbé et Savoy, « ChatGPT as speechwriter for the French presidents » (arXiv 2411.18382)",
+      "OQLF, Banque de dépannage linguistique, « Principes de rédaction pour le Web » (2023)",
+      "Gouvernement du Canada, lignes directrices du Règlement canadien sur l'accessibilité, « Rédaction » (2022)",
+      "Comptage dans environ 3 600 fichiers de session Claude Code de l'auteur, octobre à décembre 2026"
     ],
     "types_disponibles": [
       "interdit",
@@ -28,7 +32,7 @@
       "regle": "Détecter toute occurrence de ces termes. Proposer soit la suppression, soit une reformulation avec un terme précis et vérifiable.",
       "exemples": {
         "avant": "Ce projet est fondamentalement crucial et constitue un levier absolument incontournable.",
-        "apres": "Ce projet change la donne."
+        "apres": "Ce projet est prioritaire."
       },
       "parametres": {
         "mots": [
@@ -52,7 +56,6 @@
           "incontournable",
           "indéniable",
           "indéniablement",
-          "véritablement",
           "profondément",
           "résolument",
           "pleinement",
@@ -204,7 +207,6 @@
           "force est de constater",
           "dans ce contexte",
           "à cet égard",
-          "en définitive",
           "en fin de compte",
           "il va sans dire",
           "cela étant dit",
@@ -379,30 +381,6 @@
       "actif": true
     },
     {
-      "id": "SYN-004",
-      "categorie": "syntaxe",
-      "type": "pattern",
-      "label": "Rigidité de placement de l'adjectif",
-      "description": "Le français permet de placer certains adjectifs avant ou après le nom, avec des nuances de sens ou de style. L'IA place quasi systématiquement les adjectifs après le nom, même quand l'antéposition serait plus naturelle ou plus précise. Cette rigidité contribue à l'aspect plat et monocorde du style synthétique.",
-      "regle": "Repérer les adjectifs placés après le nom dans des cas où l'antéposition serait plus naturelle ou plus expressive en français courant. Proposer l'antéposition quand elle change l'effet sans changer le sens de façon problématique.",
-      "exemples": {
-        "avant": "Cette opportunité unique de créer un impact positif et durable.",
-        "apres": "Cette unique occasion de faire quelque chose qui dure."
-      },
-      "parametres": {
-        "paires_exemples": [
-          "opportunité unique → unique opportunité",
-          "moment important → moment capital",
-          "question essentielle → question centrale",
-          "résultat positif → bon résultat",
-          "défi majeur → grand défi"
-        ],
-        "note_usage": "Ne pas appliquer mécaniquement. L'antéposition doit sonner naturellement dans le contexte."
-      },
-      "severite": "avertissement",
-      "actif": true
-    },
-    {
       "id": "TYP-001",
       "categorie": "typographie",
       "type": "interdit",
@@ -479,7 +457,7 @@
       "regle": "Évaluer chaque liste : est-elle justifiée par une vraie énumération (étapes séquentielles, comparaisons, inventaire) ? Si le contenu peut se lire naturellement en prose, proposer de le reformuler en paragraphe. Signaler aussi les introductions de liste du type 'voici X éléments clés...'.",
       "exemples": {
         "avant": "Voici les trois éléments clés à retenir :\n- La communication est essentielle.\n- La collaboration crée de la valeur.\n- L'innovation est incontournable.",
-        "apres": "Communication, collaboration, innovation : trois mots d'ordre qui ne valent que si on les met en pratique."
+        "apres": "[Trois affirmations creuses. Demander à l'auteur ce que l'équipe doit faire concrètement, puis l'écrire en une ou deux phrases, sans liste.]"
       },
       "parametres": {
         "max": 2,
@@ -522,7 +500,7 @@
         "apres": "Ce projet ambitieux repose sur une équipe soudée et des moyens à la hauteur."
       },
       "parametres": {
-        "max": 1,
+        "max": 0,
         "scope": "texte_entier"
       },
       "severite": "avertissement",
@@ -638,7 +616,6 @@
           "dans le paysage moderne de",
           "à l'ère de",
           "à l'ère du numérique",
-          "plongeons dans",
           "dans le monde trépidant d'aujourd'hui"
         ]
       },
@@ -784,8 +761,6 @@
           "un voyage au coeur de",
           "un nouveau chapitre s'ouvre",
           "le temps s'arrête",
-          "une riche tapisserie de",
-          "tisser des liens",
           "à l'aube d'une nouvelle ère"
         ]
       },
@@ -801,7 +776,7 @@
       "regle": "Calculer le ratio connecteurs logiques / phrases. En dessous du seuil, identifier les jonctions entre phrases ou paragraphes où une relation logique est implicite et la rendre explicite avec le connecteur adapté à la relation réelle.",
       "exemples": {
         "avant": "Le secteur associatif traverse une crise de financement. Les bénévoles sont de moins en moins disponibles. Les besoins augmentent.",
-        "apres": "Le secteur associatif traverse une crise de financement. De plus, les bénévoles sont de moins en moins disponibles alors que les besoins augmentent."
+        "apres": "Le secteur associatif traverse une crise de financement, et les bénévoles sont de moins en moins disponibles. Or les besoins augmentent."
       },
       "parametres": {
         "ratio_min": "1 connecteur logique pour 4 phrases",
@@ -862,24 +837,30 @@
       "actif": true
     },
     {
-      "id": "INJ-003",
-      "categorie": "registre",
+      "id": "INJ-004",
+      "categorie": "lexique",
       "type": "injection",
-      "label": "Registre homogène du début à la fin",
-      "description": "L'IA maintient un registre soutenu et constant de la première à la dernière ligne, sans glissement de niveau de langue, sans familiarité ponctuelle, sans rupture de ton. Or l'écriture humaine naturelle varie : un soupçon de familiarité, une question directe, une formule orale, une incise légère. Cette variation est ce qui donne de la vie à un texte.",
-      "regle": "Évaluer si le registre reste identique du début à la fin. Si oui, proposer d'introduire au moins une rupture de ton légère : une question directe adressée au lecteur, une formule plus familière, une phrase très courte après un développement dense, ou une incise personnelle.",
+      "label": "Le verbe simple d'abord",
+      "description": "Les modèles évitent les verbes courants et les remplacent par des noms d'action, des verbes recherchés ou des images. Dans l'étude de Labbé, Labbé et Savoy (discours de présidents français écrits par ChatGPT), « dire » recule de 78 %, « aller » de 62 %, « penser » de 60 % et « falloir » de 93 % par rapport aux textes humains. L'OQLF recommande des tournures verbales plutôt que nominales, et le guide de rédaction du gouvernement du Canada de préférer « analyser » à « effectuer une analyse de ».",
+      "regle": "Quand un nom d'action, un verbe recherché ou une image tient la place d'un verbe courant, revenir au verbe courant. Ne pas aplatir pour autant un terme technique juste.",
       "exemples": {
-        "avant": "Il convient d'examiner les différentes dimensions de cette problématique afin d'en saisir toute la complexité et d'identifier les leviers d'action les plus pertinents.",
-        "apres": "Regardons ça de plus près. Parce que la complexité, ici, cache quelque chose d'assez simple."
+        "avant": "Le client a fait part de son souhait de modifier le texte. Une vérification du formulaire est prévue après la mise en ligne.",
+        "apres": "Le client veut changer le texte. Le formulaire sera vérifié après la mise en ligne."
       },
       "parametres": {
-        "ratio_cible": "au moins une rupture de registre pour 400 mots",
-        "types_ruptures": [
-          "question directe adressée au lecteur",
-          "formule orale ou semi-familière",
-          "phrase nominale percutante",
-          "incise légère ou parenthèse personnelle",
-          "phrase très courte après développement dense"
+        "verbes_simples": [
+          "dire",
+          "faire",
+          "mettre",
+          "voir",
+          "aller",
+          "vouloir",
+          "changer",
+          "marcher",
+          "choisir",
+          "décider",
+          "vérifier",
+          "finir"
         ]
       },
       "severite": "avertissement",
@@ -1017,7 +998,7 @@
       "regle": "Supprimer le fragment pseudo-subjectif et formuler directement le contenu qui suit, ou remplacer par un connecteur logique réel si une relation causale ou contrastive est implicite.",
       "exemples": {
         "avant": "Ce qui me frappe, c'est la rapidité avec laquelle la situation a évolué. Ce qui est intéressant, c'est que les deux équipes ont abouti au même résultat.",
-        "apres": "La situation a évolué très vite. Les deux équipes ont abouti au même résultat — par des chemins opposés."
+        "apres": "La situation a évolué très vite. Les deux équipes ont abouti au même résultat, par des chemins opposés."
       },
       "parametres": {
         "expressions": [
@@ -1148,8 +1129,65 @@
           "en ce qui concerne": "pour / quant à",
           "à l'heure actuelle": "aujourd'hui / actuellement",
           "dans la mesure où": "puisque / si",
-          "il est possible de": "on peut"
+          "il est possible de": "on peut",
+          "procéder à (la publication, l'analyse…)": "le verbe direct : publier, analyser",
+          "effectuer (une analyse, une mise à jour…)": "le verbe direct : analyser, mettre à jour",
+          "en matière de": "en / de / sur",
+          "à titre de / en tant que": "comme",
+          "subséquemment": "ensuite"
         }
+      },
+      "severite": "erreur",
+      "actif": true
+    },
+    {
+      "id": "LEX-010",
+      "categorie": "lexique",
+      "type": "interdit",
+      "label": "Mots ordinaires pris au figuré",
+      "description": "Mots courants détournés de leur sens propre pour faire image, et répétés par habitude : trancher pour décider, brancher pour relier, « rien n'a bougé » pour « rien n'a changé ». Pris seul, chacun passe ; c'est la répétition qui signe le texte, et le lecteur doit traduire. Les modèles récents produisent peu de clichés classiques (pierre angulaire, nerf de la guerre) : ce sont ces mots-ci qui reviennent. Dans environ 3 600 fichiers de session Claude Code comptés d'octobre à décembre 2026, Claude écrit « trancher » 1 018 fois, « bougé » au sens de changé 1 015 fois, « tourne » au sens de fonctionne 912 fois et « piège » 766 fois ; dans ses propres messages, l'utilisateur écrit ce « bougé » 3 fois, ce « tourne » et « piège » 4 fois. « Pierre angulaire » et « nerf de la guerre » n'apparaissent pas.",
+      "regle": "Pour chaque terme, se demander s'il est pris au sens propre. Brancher un téléphone, trancher du pain : on garde. Brancher un formulaire sur une base, trancher une question : on remplace par le mot simple. Exceptions : le sens propre, l'analogie choisie exprès par l'auteur (une image du quotidien dans un article), et les mots que l'auteur emploie lui-même.",
+      "exemples": {
+        "avant": "Deux points restent à trancher. Le formulaire est branché sur la base, rien n'a bougé côté site et la sauvegarde tourne. Seul piège : elle prend deux heures. Verdict : on peut avancer.",
+        "apres": "Deux points restent à décider. Le formulaire est relié à la base, rien n'a changé sur le site et la sauvegarde fonctionne. Attention, elle prend deux heures. On peut avancer."
+      },
+      "parametres": {
+        "remplacements": {
+          "trancher (une question)": "décider, choisir",
+          "brancher, câbler (au figuré)": "relier, connecter, mettre en place",
+          "bouger (« rien n'a bougé »)": "changer",
+          "tourner (« le site tourne »)": "marcher, fonctionner",
+          "piège": "risque, problème, attention",
+          "verrou, verrouiller (au figuré)": "blocage, bloquer, protéger",
+          "garde-fou": "protection, limite, vérification",
+          "constat": "ce que j'ai vu, résultat",
+          "verdict": "résultat, avis",
+          "ranger (« rangé dans »)": "mettre, enregistrer",
+          "au passage": "supprimer, ou « aussi »",
+          "cadrer, cadrage": "préciser, définir",
+          "ça tient, tenir debout, tenir la route": "ça marche, c'est cohérent",
+          "dérouler (un plan)": "suivre, appliquer",
+          "feuille de route": "plan, liste des étapes",
+          "socle": "base",
+          "jalon": "étape",
+          "boucler": "finir, terminer",
+          "brique (d'un système)": "partie, élément",
+          "filet de sécurité": "solution de secours, sauvegarde",
+          "angle mort": "oubli, point non vérifié",
+          "le vrai sujet, le vrai problème": "le problème",
+          "mesurer (au sens de vérifier)": "vérifier, regarder",
+          "écran (pour une page web)": "page",
+          "pont (calque de bridge)": "lien, outil qui relie",
+          "« de l'extérieur » (« je ne vois pas la cause de l'extérieur »)": "dire ce qui manque : sans accès au compte, sans les journaux"
+        },
+        "images_usees": [
+          "pierre angulaire",
+          "le nerf de la guerre",
+          "changer la donne",
+          "faire boule de neige (l'OQLF conseille « prendre de l'ampleur »)",
+          "métaphore double : « moins un marteau, plus un scalpel »",
+          "analogie qui suppose de connaître deux choses : « c'est l'Excel des agents IA »"
+        ]
       },
       "severite": "erreur",
       "actif": true
@@ -1204,38 +1242,6 @@
       },
       "severite": "erreur",
       "actif": true
-    }
-  ],
-  "experimentale": [
-    {
-      "id": "EXP-001",
-      "categorie": "lexique",
-      "type": "interdit",
-      "label": "Variation élégante appauvrissante",
-      "description": "EXPÉRIMENTAL — Règle asymétrique selon la langue. En français, varier est une norme prescriptive forte. Ce qui est signalé ici n'est pas la variation elle-même, mais la variation qui remplace le mot juste par un synonyme approximatif ou plus faible.",
-      "regle": "Signaler uniquement les cas où un synonyme utilisé pour éviter une répétition est manifestement moins précis ou plus vague que le mot original. Ne pas activer par défaut : trop de faux positifs en français.",
-      "exemples": {
-        "avant": "L'IA analyse le texte. L'algorithme traite les données. Le système évalue les résultats.",
-        "apres": "L'IA analyse le texte, traite les données, évalue les résultats."
-      },
-      "parametres": null,
-      "severite": "avertissement",
-      "actif": false
-    },
-    {
-      "id": "EXP-002",
-      "categorie": "syntaxe",
-      "type": "interdit",
-      "label": "Évitement du verbe être",
-      "description": "EXPÉRIMENTAL — En anglais, les LLMs remplacent 'is/are' par 'serves as', 'stands as', 'represents'. En français, 'constituer', 'représenter' peuvent être des choix stylistiques légitimes. Règle trop risquée en français général.",
-      "regle": "Ne signaler que les cas manifestes où 'constitue' ou 'représente' remplacent un simple 'est' sans apporter aucune nuance supplémentaire.",
-      "exemples": {
-        "avant": "Cette initiative constitue une réponse adaptée aux besoins.",
-        "apres": "Cette initiative répond aux besoins."
-      },
-      "parametres": null,
-      "severite": "avertissement",
-      "actif": false
     }
   ]
 }

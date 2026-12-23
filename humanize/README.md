@@ -1,6 +1,6 @@
 # humanize
 
-A Claude Code and Codex CLI skill that rewrites French text to remove LLM writing tics and make it sound human. Pass it any text before it reaches a reader — report, email, article, LinkedIn post — and get back a clean version with a slop score and a list of every fix made.
+A Claude Code and Codex CLI skill that rewrites French text to remove LLM writing tics and make it sound human. Pass it any text before it reaches a reader — report, email, article, LinkedIn post — and get back a clean version and a list of every fix made.
 
 ## The problem
 
@@ -14,7 +14,7 @@ That's a 56-word sentence with zero content. `humanize` finds every pattern that
 
 ### Two absolute rules — zero tolerance
 
-**Em-dash (—)** — the single most visible LLM marker in French. Replaced with a period, comma, colon, or parentheses. One em-dash costs −10 points. Zero tolerance.
+**Em-dash (—)** — the single most visible LLM marker in French. Replaced with a period, comma, colon, or parentheses. Zero tolerance.
 
 **Capital letter after colon** — wrong in French. `Résultat : Les ventes` → `Résultat : les ventes`.
 
@@ -48,7 +48,8 @@ Clean text goes to stdout (the source file is never modified). A report on stder
 | Title case | « Les Avantages Du Télétravail » → « Les avantages du télétravail » |
 | Oxford comma | « les pommes, les poires, et les bananes » → no comma before *et* |
 | AI chat residue | « Bien sûr ! Voici… », « J'espère que cela vous aidera », « En tant qu'IA… », « à la date de ma dernière mise à jour » → removed entirely |
-| Filler periphrases | « afin de » → « pour », « en raison du fait que » → « parce que », « au niveau de » → « pour / dans » |
+| Filler periphrases | « afin de » → « pour », « en raison du fait que » → « parce que », « au niveau de » → « pour / dans », « procéder à la publication » → « publier », « en matière de » → « en / de / sur » |
+| Ordinary words used figuratively | « trancher » → « décider », « brancher » (a form, a service) → « relier », « rien n'a bougé » → « rien n'a changé », « le site tourne » → « le site fonctionne », piège, garde-fou, verdict. Literal use stays: you still *brancher* a phone |
 | Emojis in headings and lists | removed unless editorial intent is explicit |
 
 ### Warnings — fixed when they accumulate
@@ -75,7 +76,7 @@ Clean text goes to stdout (the source file is never modified). A report on stder
 |---|---|
 | Logical connectors (car, donc, or, pourtant, en revanche…) | make the logical links explicit |
 | Sentence length variation | mix long and short sentences |
-| Register breaks | now and then |
+| Plain verbs first | dire, faire, mettre, voir, changer, choisir, décider rather than action nouns or fancier verbs |
 | Concrete anchors (date, name, sourced number, situated anecdote) | flag when missing, never invent |
 
 ## Output format

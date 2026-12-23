@@ -6,6 +6,7 @@ description: >
   le style IA », de « virer le slop », de « rendre naturel », ou prépare un contenu destiné à être envoyé
   à quelqu'un (rapport, mail client, message, article, post). Aussi quand il mentionne les tirets cadratins,
   les majuscules après deux-points, le style robot, le ton IA, ou dit que « ça sonne ChatGPT ».
+  Aussi quand il trouve le texte pompeux ou trop imagé (« trancher » pour décider, « brancher » pour relier).
   Aussi pour retirer un filigrane (« watermark ») ou des caractères invisibles d'un texte.
   Utiliser ce skill AVANT d'envoyer tout livrable : rapport, e-mail client, message, article, post LinkedIn,
   document, présentation textuelle. Si le texte sort de l'IA et va vers un humain, ce skill s'applique.
@@ -117,7 +118,9 @@ Lire le fichier `references/tics-llm.json` pour la liste complète des règles a
 
 **Résidus de conversation IA** — « Bien sûr ! Voici… », « J'espère que cela vous aidera », « N'hésitez pas à me dire… », « En tant qu'IA… », « à la date de ma dernière mise à jour », « Souhaitez-vous que je… »... Les politesses et offres d'aide d'un assistant qui fuient au copier-coller. Supprimer entièrement : ne garder que le texte lui-même.
 
-**Périphrases de remplissage** — afin de → pour, en raison du fait que → parce que, au niveau de → pour/dans, de manière à ce que → pour que, dans le cadre de (souvent supprimable). Lourdeurs administratives qui ont toutes une forme courte.
+**Périphrases de remplissage** — afin de → pour, en raison du fait que → parce que, au niveau de → pour/dans, de manière à ce que → pour que, dans le cadre de (souvent supprimable), procéder à la publication → publier, effectuer une analyse → analyser, en matière de → en/de/sur, à titre de → comme. Lourdeurs administratives qui ont toutes une forme courte.
+
+**Mots ordinaires pris au figuré** — trancher → décider, brancher (un formulaire, un service) → relier ou mettre en place, « rien n'a bougé » → « rien n'a changé », « le site tourne » → « le site fonctionne », piège → risque, garde-fou → protection, verdict → résultat, « rangé dans » → « mis dans », au passage (à supprimer)... Les modèles récents produisent peu de clichés (« pierre angulaire ») ; ce sont ces mots courants, pris au figuré et répétés, qui obligent le lecteur à traduire. Test : le mot est-il pris au sens propre ? Brancher un téléphone, on garde. Exceptions : le sens propre, l'analogie choisie exprès par l'auteur, et les mots que l'auteur emploie lui-même. Liste complète dans `LEX-010`.
 
 ### Avertissements (à corriger quand ça s'accumule)
 
@@ -159,7 +162,7 @@ Lire le fichier `references/tics-llm.json` pour la liste complète des règles a
 
 **Varier la longueur des phrases** — mélanger phrases longues et phrases courtes : une suite de phrases de même longueur sonne mécanique.
 
-**Ruptures de registre** — de temps en temps, une rupture de ton : question directe, formule orale, incise personnelle, phrase très courte après un développement dense.
+**Le verbe simple d'abord** — dire, faire, mettre, voir, changer, marcher, choisir, décider plutôt qu'un nom d'action, un verbe recherché ou une image. « Le client a fait part de son souhait de modifier le texte » → « Le client veut changer le texte ».
 
 **Ancrages concrets** — un texte sans date, lieu, nom propre ni chiffre sonne désincarné. S'il en manque, le signaler et demander à l'auteur une donnée réelle. Ne jamais en inventer (voir l'interdit de fabrication plus haut).
 
